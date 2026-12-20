@@ -7,28 +7,36 @@ exports.register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    const trimmedName = (name || '').trim();
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    const trimmedPassword = password || '';
+
+    if (!trimmedName || !normalizedEmail || !trimmedPassword) {
       return res.status(400).json({
         message: "All fields required"
       });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      return res.status(400).json({ message: "Invalid email format" });
+    }
+
+    if (trimmedPassword.length < 8) {
+      return res.status(400).json({ message: "Password must be at least 8 characters" });
+    }
 
     const existingUser = await User.findOne({
       email: normalizedEmail
     });
 
     if (existingUser) {
-      return res.status(400).json({
-        message: "Email already registered"
-      });
+      return res.status(400).json({ message: "Email already registered" });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const hashedPassword = await bcrypt.hash(trimmedPassword, 12);
 
     await User.create({
-      name,
+      name: trimmedName,
       email: normalizedEmail,
       password: hashedPassword
     });
@@ -38,6 +46,9 @@ exports.register = async (req, res) => {
     });
 
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Email already registered" });
+    }
     res.status(500).json({
       message: error.message
     });
@@ -49,14 +60,16 @@ exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    const normalizedEmail = (email || '').trim().toLowerCase();
+
+    if (!normalizedEmail || !password) {
       return res.status(400).json({
         message: "Email and password required"
       });
     }
 
     const user = await User.findOne({
-      email: email.toLowerCase().trim()
+      email: normalizedEmail
     });
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
