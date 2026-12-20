@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6fb; color: #1b1f33; }
+.container { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { margin: 0; }
+.sub { color: #667; margin-top: 4px; }
+.card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 16px 0; }
+.stat { background: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid #4f6bed; }
+.stat.overdue { border-color: #e5484d; } .stat.due-soon { border-color: #f5a524; } .stat.paid { border-color: #30a46c; }
+.stat span { font-size: 12px; color: #667; } .stat strong { font-size: 20px; }
+.form { display: grid; gap: 8px; }
+input, select, button { padding: 10px; border-radius: 8px; border: 1px solid #ccd; font-size: 14px; }
+button { background: #4f6bed; color: #fff; border: none; cursor: pointer; }
+button.ghost { background: #eef; color: #335; } button.danger { background: #e5484d; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; } .filters input { flex: 1; min-width: 140px; }
+.item { display: flex; justify-content: space-between; gap: 12px; border-left: 4px solid #4f6bed; }
+.item.overdue { border-color: #e5484d; } .item.due-soon { border-color: #f5a524; } .item.paid { border-color: #30a46c; opacity: .75; }
+.item h4 { margin: 0 0 4px; } .item small { color: #667; text-transform: capitalize; }
+.right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.right button { padding: 6px 10px; font-size: 12px; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #e0e6ff; }
+.badge.overdue { background: #fde0e1; color: #b1262b; } .badge.due-soon { background: #fdf0d3; color: #8a5a00; } .badge.paid { background: #d9f3e5; color: #17663f; }
+.error { background: #fde0e1; color: #b1262b; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+.empty { text-align: center; color: #667; }
