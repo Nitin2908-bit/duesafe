@@ -98,8 +98,6 @@ I used the Code0 VS 6Code extension to understand my own code, review it for gap
 ### Task 1: Understanding the login flow
 - **Prompt:** Explain the login flow from the Login component to `authRoutes.js` to MongoDB, and how the auth token is stored and used.
 - **How Code0 helped:** Summarised the whole flow: component, API call, route, controller, bcrypt check, JWT creation, `localStorage` and the Bearer header handled by `authMiddleware`.
-- **What I verified:** TODO (write what you actually checked, e.g. opened `authController.js` and `authMiddleware.js`, looked at the `duesafe_auth` key in DevTools).
-- **Outcome:** I can explain the full authentication flow end to end.
 
 ### Task 2: Validation and error-handling review
 - **Prompt:** Review validation and error handling in my controllers and list missing edge cases.
